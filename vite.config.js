@@ -9,38 +9,46 @@ export default defineConfig({
     tailwindcss(),
 
     VitePWA({
-      registerType: "autoUpdate",
+  registerType: "autoUpdate",
+  injectRegister: "auto",
 
-      includeAssets: ["favicon.ico"],
+  includeAssets: [
+    "favicon.ico",
+    "icon-192.png",
+    "icon-512.png"
+  ],
 
-      manifest: {
-        name: "Quick Clipboard",
-        short_name: "Clipboard",
+  manifest: {
+    name: "Quick Clipboard",
+    short_name: "Clipboard",
+    description: "Sync clipboard between laptop and phone",
 
-        description: "Sync clipboard between phone and laptop",
+    start_url: "/",
 
-        theme_color: "#0f172a",
+    scope: "/",
 
-        background_color: "#0f172a",
+    display: "standalone",
 
-        display: "standalone",
+    orientation: "portrait",
 
-        start_url: "/",
+    theme_color: "#0f172a",
 
-        icons: [
-          {
-            src: "icon-192.png",
-            sizes: "192x192",
-            type: "image/png"
-          },
-          {
-            src: "icon-512.png",
-            sizes: "512x512",
-            type: "image/png"
-          }
-        ]
+    background_color: "#0f172a",
+
+    icons: [
+      {
+        src: "/icon-192.png",
+        sizes: "192x192",
+        type: "image/png"
+      },
+      {
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png"
       }
-    })
+    ]
+  }
+})
 
   ]
 });
